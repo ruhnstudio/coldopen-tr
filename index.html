@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cold Open Studio · film, web, kimlik ve yayın</title>
+<meta name="description" content="Ankara'da film, web, kimlik ve yayın stüdyosu. Site kurguda; işiniz için WhatsApp'tan yazın.">
+<meta name="theme-color" content="#1B1714">
+<link rel="canonical" href="https://coldopen.tr/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://coldopen.tr/">
+<meta property="og:title" content="Cold Open Studio · film, web, kimlik ve yayın">
+<meta property="og:description" content="Ankara'da film, web, kimlik ve yayın stüdyosu. Site kurguda; işiniz için WhatsApp'tan yazın.">
+<meta property="og:image" content="https://coldopen.tr/og.png">
+<link rel="preload" href="font/geist.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Cold Open Studio · karşılama sayfası · sürüm 1 · tek hareket: halka tıkı. JS yok. */
+@font-face{font-family:"Geist";src:url("font/geist.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("font/geist-mono.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --kahve:#1B1714; --kagit:#E8E6DF; --buz:#BFE8EE; --gri:#B2AFA9;
+  --kenar:clamp(20px,4vw,72px);
+  --m:clamp(13px,.76rem + .1vw,15px);
+  --mono:"Geist Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.22,.8,.2,1);
+  --cap:min(44vw,34svh,360px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--kahve)}
+body{margin:0;background:var(--kahve);color:var(--kagit);font:400 17px/1.5 "Geist",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,p{margin:0}
+a{color:inherit}
+svg{display:block}
+:focus-visible{outline:2px solid var(--buz);outline-offset:4px}
+
+.sayfa{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top)) var(--kenar) calc(28px + env(safe-area-inset-bottom))}
+.ust{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.ust-yazi{height:20px;width:auto;fill:var(--kagit)}
+.kunye{font-family:var(--mono);font-size:var(--m);line-height:1.5;letter-spacing:.01em;color:var(--gri)}
+
+.orta{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,6svh,72px) 0}
+.halka{width:var(--cap);aspect-ratio:1}
+.halka svg{width:100%;height:100%;fill:var(--buz)}
+.soz{margin-top:clamp(28px,5svh,56px);font-size:clamp(40px,12.6vw,58px);font-weight:500;line-height:.98;letter-spacing:-.045em}
+.soz span{display:block}
+.alt{margin-top:clamp(16px,2.4svh,24px);font-size:clamp(17px,1rem + .25vw,21px);color:var(--gri)}
+
+.kapi{display:flex;flex-direction:column;gap:14px}
+.kapi-soz{font-size:clamp(17px,1rem + .25vw,21px)}
+.dugme{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:1px solid var(--kagit);border-radius:999px;font-weight:500;text-decoration:none;transition:background-color .25s var(--ease),color .25s var(--ease)}
+.dugme:hover,.dugme:active{background:var(--kagit);color:var(--kahve)}
+.insta{display:inline-flex;align-items:center;min-height:44px;align-self:flex-start;text-decoration:none}
+.insta b{font-weight:400;color:var(--kagit);margin-left:.6em;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+
+@media (min-width:900px),(min-width:640px) and (max-height:520px){
+  :root{--cap:min(25vw,44svh)}
+  .orta{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end;padding:0 0 clamp(32px,6svh,72px)}
+  .orta-metin{grid-column:1/8;grid-row:1}
+  .halka{grid-column:8/13;grid-row:1;justify-self:end;align-self:center;margin:0}
+  .soz{margin-top:0;font-size:clamp(72px,.6rem + 5.9vw,128px);line-height:.94}
+  .kapi{flex-direction:row;align-items:center;gap:28px}
+  .insta{margin-left:auto}
+}
+
+@media (min-width:640px) and (max-height:520px){
+  :root{--cap:min(24vw,44svh,200px)}
+  .soz{font-size:clamp(40px,6.4vw,60px)}
+  .orta{padding-bottom:20px}
+}
+
+/* giriş ve tık: yalnız hareket isteyen ve destekleyen ekranda */
+@media (prefers-reduced-motion:no-preference){
+  .halka{animation:gir .6s var(--ease) .15s both}
+  .halka svg{transform-origin:50% 50%;animation:tik 67.5s linear 3.4s infinite}
+  .soz span{animation:yuksel .9s var(--ease) both}
+  .soz span:nth-child(1){animation-delay:.45s}
+  .soz span:nth-child(2){animation-delay:.6s}
+  .alt,.kapi,.ust .kunye{animation:belir .8s var(--ease) 1.1s both}
+  @keyframes gir{from{opacity:0;transform:rotate(-24deg)}to{opacity:1;transform:none}}
+  @keyframes yuksel{from{opacity:0;transform:translateY(.35em)}to{opacity:1;transform:none}}
+  @keyframes belir{from{opacity:0}to{opacity:1}}
+  @keyframes tik{0.000%{transform:rotate(0deg)}5.778%{transform:rotate(0deg);animation-timing-function:cubic-bezier(.22,.8,.2,1)}6.667%{transform:rotate(24deg)}12.444%{transform:rotate(24deg);animation-timing-function:cubic-bezier(.22,.8,.2,1)}13.333%{transform:rotate(48deg)}19.111%{transform:rotate(48deg);animation-timing-function:cubic-bezier(.22,.8,.2,1)}20.000%{transform:rotate(72deg)}25.778%{transform:rotate(72deg);animation-timing-function:cubic-bezier(.22,.8,.2,1)}26.667%{transform:rotate(96deg)}32.444%{transform:rotate(96deg);animation-timing-function:cubic-bezier(.22,.8,.2,1)}33.333%{transform:rotate(120deg)}39.111%{transform:rotate(120deg);animation-timing-function:cubic-bezier(.22,.8,.2,1)}40.000%{transform:rotate(144deg)}45.778%{transform:rotate(144deg);animation-timing-function:cubic-bezier(.22,.8,.2,1)}46.667%{transform:rotate(168deg)}52.444%{transform:rotate(168deg);animation-timing-function:cubic-bezier(.22,.8,.2,1)}53.333%{transform:rotate(192deg)}59.111%{transform:rotate(192deg);animation-timing-function:cubic-bezier(.22,.8,.2,1)}60.000%{transform:rotate(216deg)}65.778%{transform:rotate(216deg);animation-timing-function:cubic-bezier(.22,.8,.2,1)}66.667%{transform:rotate(240deg)}72.444%{transform:rotate(240deg);animation-timing-function:cubic-bezier(.22,.8,.2,1)}73.333%{transform:rotate(264deg)}79.111%{transform:rotate(264deg);animation-timing-function:cubic-bezier(.22,.8,.2,1)}80.000%{transform:rotate(288deg)}85.778%{transform:rotate(288deg);animation-timing-function:cubic-bezier(.22,.8,.2,1)}86.667%{transform:rotate(312deg)}92.444%{transform:rotate(312deg);animation-timing-function:cubic-bezier(.22,.8,.2,1)}93.333%{transform:rotate(336deg)}99.111%{transform:rotate(336deg);animation-timing-function:cubic-bezier(.22,.8,.2,1)}100%{transform:rotate(360deg)}}
+}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header class="ust">
+    <svg class="ust-yazi" xmlns="http://www.w3.org/2000/svg" viewBox="6 -140 955 178" role="img" aria-label="Cold Open"><g transform="translate(76 -70) scale(0.7)"><path d="M81.915 -57.358A100 100 0 1 0 98.163 19.081L60.861 11.83A62 62 0 1 1 50.787 -35.562Z"/></g><path fill-rule="evenodd" d="M258 -50A50 50 0 1 0 158 -50A50 50 0 1 0 258 -50ZM235 -50A27 27 0 1 0 181 -50A27 27 0 1 0 235 -50Z"/><rect x="276" y="-140" width="23" height="140"/><path fill-rule="evenodd" d="M417 -50A50 50 0 1 0 317 -50A50 50 0 1 0 417 -50ZM394 -50A27 27 0 1 0 340 -50A27 27 0 1 0 394 -50Z"/><rect x="394" y="-140" width="23" height="140"/><path fill-rule="evenodd" d="M621 -70A70 70 0 1 0 481 -70A70 70 0 1 0 621 -70ZM594.4 -70A43.4 43.4 0 1 0 507.6 -70A43.4 43.4 0 1 0 594.4 -70Z"/><path fill-rule="evenodd" d="M739 -50A50 50 0 1 0 639 -50A50 50 0 1 0 739 -50ZM716 -50A27 27 0 1 0 662 -50A27 27 0 1 0 716 -50Z"/><rect x="639" y="-100" width="23" height="138"/><path d="M850.277 -41.53A50 50 0 1 0 844.88 -26.03L813.427 -26.03A27 27 0 1 1 826.637 -41.53Z"/><path d="M762.5 -58.97L850.189 -58.97A50 50 0 0 1 850.189 -41.03L762.5 -41.03Z"/><path d="M869 0L869 -54A46 46 0 0 1 961 -54L961 0L938 0L938 -54A23 23 0 0 0 892 -54L892 0Z"/><rect x="869" y="-100" width="23" height="55"/></svg>
+    <p class="kunye">Ankara</p>
+  </header>
+
+  <main class="orta">
+    <div class="halka" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200"><path d="M42.262 -90.631A100 100 0 1 0 90.631 -42.262L56.191 -26.202A62 62 0 1 1 26.202 -56.191Z"/></svg>
+    </div>
+    <div class="orta-metin">
+      <h1 class="soz"><span>Halka açık.</span> <span>Site kurguda.</span></h1>
+      <p class="alt">Film, web, kimlik ve yayın stüdyosu.</p>
+    </div>
+  </main>
+
+  <footer class="kapi">
+    <p class="kapi-soz">İşiniz siteyi beklemesin.</p>
+    <a class="dugme" href="https://wa.me/905403120661?text=Merhaba%2C%20coldopen.tr%20adresinden%20yaz%C4%B1yorum.%20%C4%B0%C5%9Fimizi%20anlatmak%20istiyorum.">WhatsApp'tan yazın</a>
+    <a class="insta kunye" href="https://www.instagram.com/coldopen.tr/">Instagram<b>@coldopen.tr</b></a>
+  </footer>
+</div>
+</body>
+</html>
