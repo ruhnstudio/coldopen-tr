@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Cold Open Studio · film, web, kimlik ve yayın</title>
-<meta name="description" content="Ankara'da film, web, kimlik ve yayın stüdyosu. Site kurguda; işiniz için WhatsApp'tan yazın.">
+<title>Cold Open Studio · film, web, kimlik ve içerik</title>
+<meta name="description" content="Ankara'da film, web, kimlik ve içerik stüdyosu. Site kurguda; işiniz için WhatsApp'tan yazın.">
 <meta name="theme-color" content="#1B1714">
 <link rel="canonical" href="https://coldopen.tr/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -13,12 +13,14 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:url" content="https://coldopen.tr/">
-<meta property="og:title" content="Cold Open Studio · film, web, kimlik ve yayın">
-<meta property="og:description" content="Ankara'da film, web, kimlik ve yayın stüdyosu. Site kurguda; işiniz için WhatsApp'tan yazın.">
-<meta property="og:image" content="https://coldopen.tr/og.png">
+<meta property="og:title" content="Cold Open Studio · film, web, kimlik ve içerik">
+<meta property="og:description" content="Ankara'da film, web, kimlik ve içerik stüdyosu. Site kurguda; işiniz için WhatsApp'tan yazın.">
+<meta property="og:image" content="https://coldopen.tr/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <link rel="preload" href="font/geist.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Cold Open Studio · karşılama sayfası · sürüm 1 · tek hareket: halka tıkı. JS yok. */
+/* Cold Open Studio · karşılama sayfası · sürüm 1 · tek hareket: halka tıkı (1,6 sn'de bir 24 derece, tam tur 24 sn). JS yok. */
 @font-face{font-family:"Geist";src:url("font/geist.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Geist Mono";src:url("font/geist-mono.woff2") format("woff2");font-weight:100 900;font-display:swap}
 :root{
@@ -75,7 +77,7 @@ svg{display:block}
 /* giriş ve tık: yalnız hareket isteyen ve destekleyen ekranda */
 @media (prefers-reduced-motion:no-preference){
   .halka{animation:gir .6s var(--ease) .15s both}
-  .halka svg{transform-origin:50% 50%;animation:tik 67.5s linear 3.4s infinite}
+  .halka svg{transform-origin:50% 50%;animation:tik 24s linear .2s infinite}
   .soz span{animation:yuksel .9s var(--ease) both}
   .soz span:nth-child(1){animation-delay:.45s}
   .soz span:nth-child(2){animation-delay:.6s}
@@ -100,7 +102,7 @@ svg{display:block}
     </div>
     <div class="orta-metin">
       <h1 class="soz"><span>Halka açık.</span> <span>Site kurguda.</span></h1>
-      <p class="alt">Film, web, kimlik ve yayın stüdyosu.</p>
+      <p class="alt">Film, web, kimlik ve içerik stüdyosu.</p>
     </div>
   </main>
 
