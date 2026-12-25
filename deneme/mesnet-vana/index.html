@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a141b">
+<title>Mesnet Vana · Tam geçişli küresel vana</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23dd3020' d='M1 4L31 28V4L1 28Z'/%3E%3C/svg%3E">
+<link rel="preload" href="alan/yazi/geist.woff2" as="font" type="font/woff2" crossorigin>
+<noscript><style>#kopya,#indir{display:none}</style></noscript>
+<link rel="stylesheet" href="stil.css">
+<script type="module" src="mesnet.js"></script>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Kırmızı kolu çevirin, su gelsin; sonra vananın içinden geçin. Teknik çizim de içeride. Kurgusal marka, müşteri siparişi yok.">
+<meta property="og:title" content="Mesnet Vana · Stüdyo denemesi">
+<meta property="og:description" content="Kırmızı kolu çevirin, su gelsin; sonra vananın içinden geçin. Teknik çizim de içeride. Kurgusal marka, müşteri siparişi yok.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://coldopen.tr/medya/deneme/mesnet-vana-kart.jpg">
+<link rel="canonical" href="https://coldopen.tr/deneme/mesnet-vana/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mesnet Vana · Stüdyo denemesi">
+<meta property="og:url" content="https://coldopen.tr/deneme/mesnet-vana/">
+<meta property="og:site_name" content="Cold Open">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="sakin">
+<main>
+<div class="film" id="bas">
+<div class="perde">
+<picture><source media="(max-aspect-ratio: 4/5)" srcset="alan/dikey/00.webp"><img id="ilk" src="alan/genis/00.webp" alt="Kırmızı kollu, flanşlı küresel vana" fetchpriority="high"></picture>
+<canvas aria-hidden="true"></canvas>
+<header><a class="imza" href="#bas" aria-label="Mesnet Vana"><svg viewBox="0 0 60 44" aria-hidden="true"><path d="M1 4v36l18-12v12l11-7 11 7V28l18 12V4L41 16V4L30 11 19 4v12Z" fill="currentColor"/><circle cx="30" cy="22" r="6" fill="#0c161c"/></svg>mesnet</a>
+<nav><a href="#secim">Vana seçimi</a><a href="#cizim">Teknik çizim</a></nav></header>
+<section class="giris" aria-label="Kolu çevir">
+<div class="kumanda">
+<h1>Kolu çevir.<br><span>Akışı aç.</span></h1>
+<div class="ayar">
+<button id="ac" type="button" aria-label="Vanayı aç"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M31 25a13 13 0 1 0-22 0m-1-9 1 10 10-1" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+<label><span><b id="durum">Kapalı</b><output for="kol">0°</output></span><input type="range" min="0" max="90" value="0" id="kol" aria-label="Kol açısı"></label>
+</div>
+</div>
+<button class="tut" aria-label="Kolu sürükle veya tıklayıp çevir"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M12 25h26m-7-7 7 7-7 7M19 18l-7 7 7 7" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></button>
+<div class="dip"><small>Stüdyo denemesi. Kurgusal marka, müşteri siparişi yok.</small><a href="#ic" id="kaydir">İçine bak <svg viewBox="0 0 18 24" aria-hidden="true"><path d="M9 1v21m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
+</section>
+<section id="ic" aria-label="Vananın içi">
+<article><h2>Mil</h2><p>Kolun hareketini küreye iletir.</p></article>
+<article><h2>Yatak contası</h2><p>Küreye oturarak sızdırmazlık sağlar.</p></article>
+<article><h2>Küre</h2><p>Çeyrek turda delik boruyla aynı hizaya gelir.</p></article>
+<article><h2>Gövde</h2><p>Küreyi ve yatakları içinde tutar.</p></article>
+</section>
+</div>
+</div>
+<section id="secim">
+<div class="sol"><h2>Vana seçimi</h2><p>Tam geçişli küresel vana</p>
+<form>
+<label>Anma çapı<select name="cap"><option>DN 15</option><option>DN 20</option><option>DN 25</option><option>DN 32</option><option>DN 40</option><option selected>DN 50</option></select></label>
+<label>Basınç sınıfı<select name="basinc"><option>PN 16</option><option>PN 40</option></select></label>
+<label>Bağlantı<select name="bag"><option>Flanşlı</option><option>Dişli</option></select></label>
+<label>Akışkan<select name="sivi"><option>Su</option><option>Hava</option><option>Yağ</option></select></label>
+</form>
+</div>
+<div class="sag"><div id="model"></div><output id="secenek" aria-live="polite"></output><button id="kopya" aria-live="polite" class="eylem">Bu seçimi kopyala</button></div>
+</section>
+<section id="cizim">
+<div><h2>Teknik çizim</h2><p>Şematiktir, ölçekli değildir.</p><p id="olcu"></p></div>
+<div id="teknik"></div>
+<a class="eylem" id="indir" download="mesnet.svg">SVG indir</a>
+</section>
+</main>
+<footer><small>Stüdyo denemesi. Kurgusal marka, müşteri siparişi yok. <a href="../../isler/">Cold Open işlerine dönün</a></small><a href="#bas">Başa dön</a></footer>
+</body></html>

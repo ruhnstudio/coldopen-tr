@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="tr" class="js-yok">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yedi Buçuk · Her akşam 19.30'da tek etkinlik</title>
+<meta name="theme-color" content="#06090a">
+<link rel="preload" href="font/bricolage-dar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/bricolage-govde.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="vendor/three.module.min.js">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%230b2d33%27/%3E%3Cpath d=%27M5 5h22v3H5zM7 8c1 8 1 12 0 19h5c-1-7-1-11 0-19zM20 8c1 8 1 12 0 19h5c-1-7-1-11 0-19z%27 fill=%27%23d2ad62%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="stil.css">
+<script>document.documentElement.className = 'js';</script>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Her akşam 19.30'da tek etkinlik. Kadife perdeyi siz açın, akşamı takviminize ekleyin. Kurgusal marka, müşteri siparişi yok.">
+<meta property="og:title" content="Yedi Buçuk · Stüdyo denemesi">
+<meta property="og:description" content="Her akşam 19.30'da tek etkinlik. Kadife perdeyi siz açın, akşamı takviminize ekleyin. Kurgusal marka, müşteri siparişi yok.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://coldopen.tr/medya/deneme/yedi-bucuk-kart.jpg">
+<link rel="canonical" href="https://coldopen.tr/deneme/yedi-bucuk/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Yedi Buçuk · Stüdyo denemesi">
+<meta property="og:url" content="https://coldopen.tr/deneme/yedi-bucuk/">
+<meta property="og:site_name" content="Cold Open">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="atla" href="#program">Programa geç</a>
+
+<canvas id="tuval" aria-hidden="true"></canvas>
+
+<header class="ust">
+  <a class="marka" href="#perde" aria-label="Yedi Buçuk, başa dön">Yedi Buçuk</a>
+  <nav aria-label="Bölümler">
+    <a href="#program">Program</a>
+    <a href="#afis">Afiş</a>
+  </nav>
+</header>
+
+<main>
+  <section id="perde" class="b-perde" aria-labelledby="anaBaslik">
+    <h1 id="anaBaslik" class="ana-baslik">Yedi Buçuk. Her akşam 19.30'da tek etkinlik.</h1>
+    <p class="cagri">Perdeyi siz açın.</p>
+
+    <div class="bu-aksam" id="buAksam">
+      <h2 id="baAd">Dört el piyano</h2>
+      <p class="kunye" id="baKunye">Bu akşam 19.30 · konser · 65 dk</p>
+      <p class="soz" id="baSoz">Tek piyano, iki kişi. Pedal için kibarca kavga edilir.</p>
+      <p class="dugmeler">
+        <button type="button" class="dugme dolu" id="baTakvim">Takvime ekle</button>
+        <a class="dugme" href="#program">Bütün program</a>
+      </p>
+    </div>
+
+    <button type="button" class="dugme perde-dugme" id="perdeDugme">Perdeyi aç</button>
+    <p class="deneme">Stüdyo denemesi. Kurgusal marka, müşteri siparişi yok.</p>
+  </section>
+
+  <section id="program" class="b-program" aria-labelledby="programBaslik">
+    <div class="program-ic">
+      <h2 id="programBaslik">On dört akşam, tek saat.</h2>
+      <p class="program-alt">Üstüne gelin, sahne o akşamın ışığına geçsin.</p>
+      <ol class="liste" id="liste">
+        <li><button type="button" class="satir"><span class="ad">Dört el piyano</span><span class="tur">konser</span></button></li>
+        <li><button type="button" class="satir"><span class="ad">Sessiz film, canlı müzik</span><span class="tur">film</span></button></li>
+        <li><button type="button" class="satir"><span class="ad">Makas, tutkal, afiş</span><span class="tur">atölye</span></button></li>
+        <li><button type="button" class="satir"><span class="ad">Kentte ses ve sessizlik</span><span class="tur">söyleşi</span></button></li>
+        <li><button type="button" class="satir"><span class="ad">Mahalle korosu</span><span class="tur">konser</span></button></li>
+        <li><button type="button" class="satir"><span class="ad">Kısa belgeseller</span><span class="tur">film</span></button></li>
+        <li><button type="button" class="satir"><span class="ad">Yaylı dörtlüsü provada</span><span class="tur">açık prova</span></button></li>
+        <li><button type="button" class="satir"><span class="ad">Basılı afişin dili</span><span class="tur">söyleşi</span></button></li>
+        <li><button type="button" class="satir"><span class="ad">İğne, iplik, defter</span><span class="tur">atölye</span></button></li>
+        <li><button type="button" class="satir"><span class="ad">Uzun planlar gecesi</span><span class="tur">film</span></button></li>
+        <li><button type="button" class="satir"><span class="ad">Vurmalılar ve nefes</span><span class="tur">konser</span></button></li>
+        <li><button type="button" class="satir"><span class="ad">Işık provası</span><span class="tur">açık prova</span></button></li>
+        <li><button type="button" class="satir"><span class="ad">Linol baskı</span><span class="tur">atölye</span></button></li>
+        <li><button type="button" class="satir"><span class="ad">Gece açık yerler</span><span class="tur">söyleşi</span></button></li>
+      </ol>
+      <div class="ayrinti" id="ayrinti" aria-live="polite">
+        <h3 id="ayAd">Dört el piyano</h3>
+        <p class="kunye" id="ayKunye">Her akşam 19.30</p>
+        <p class="soz" id="aySoz">Tek piyano, iki kişi. Pedal için kibarca kavga edilir.</p>
+        <p class="dugmeler">
+          <button type="button" class="dugme dolu" id="ayTakvim">Takvime ekle</button>
+          <a class="dugme" href="#afis" id="ayAfis">Afişini yap</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="afis" class="b-afis" aria-labelledby="afisBaslik">
+    <div class="afis-ic">
+      <div class="afis-yan">
+        <h2 id="afisBaslik">Afişi siz yapın.</h2>
+        <p class="afis-alt">Akşamı ve düzeni seçin. Sahnenin o akşamki ışığı afişe girer, gerisi tipografi.</p>
+        <label class="alan" for="afisAksam">Akşam</label>
+        <select id="afisAksam"></select>
+        <fieldset class="duzenler">
+          <legend>Düzen</legend>
+          <label><input type="radio" name="duzen" value="dev" checked><span>Dev başlık</span></label>
+          <label><input type="radio" name="duzen" value="yan"><span>Yan yazı</span></label>
+          <label><input type="radio" name="duzen" value="baski"><span>Baskı</span></label>
+        </fieldset>
+        <p class="dugmeler">
+          <button type="button" class="dugme dolu" id="afisIndir">Afişi indir</button>
+        </p>
+        <p class="afis-not" id="afisNot">1080 × 1350 piksel, PNG.</p>
+      </div>
+      <div class="afis-kutu">
+        <canvas id="afisTuval" width="1080" height="1350" role="img" aria-label="Seçilen akşamın afiş önizlemesi"></canvas>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="alt">
+  <p>Stüdyo denemesi. Kurgusal marka, müşteri siparişi yok. <a href="../../isler/">Cold Open işlerine dönün</a></p>
+  <p>Yedi Buçuk diye bir sahne yok; olsaydı kapı 19.00'da açılırdı.</p>
+</footer>
+
+<script type="module" src="js/ana.js"></script>
+</body>
+</html>

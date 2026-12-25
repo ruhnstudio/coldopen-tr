@@ -1,116 +1,244 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" class="nojs">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Cold Open Studio · film, web, kimlik ve içerik</title>
-<meta name="description" content="Ankara'da film, web, kimlik ve içerik stüdyosu. Site kurguda; işiniz için WhatsApp'tan yazın.">
-<meta name="theme-color" content="#1B1714">
-<link rel="canonical" href="https://coldopen.tr/">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cold Open · Film, marka, web sitesi ve reklam</title>
+<meta name="description" content="Film çekiyoruz, marka ve web sitesi kuruyoruz, reklamını yapıyoruz.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#26211D">
+<meta property="og:title" content="Cold Open · Konuşulacak bir şey yapalım">
+<meta property="og:description" content="Film çekiyoruz, marka ve web sitesi kuruyoruz, reklamını yapıyoruz.">
+<meta property="og:image" content="https://coldopen.tr/og.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
-<meta property="og:url" content="https://coldopen.tr/">
-<meta property="og:title" content="Cold Open Studio · film, web, kimlik ve içerik">
-<meta property="og:description" content="Ankara'da film, web, kimlik ve içerik stüdyosu. Site kurguda; işiniz için WhatsApp'tan yazın.">
-<meta property="og:image" content="https://coldopen.tr/og.png?v=4">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="font/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="medya/acilis/vurus-masa.webp" as="image" type="image/webp" media="(min-width:900px)" fetchpriority="high">
+<link rel="preload" href="medya/acilis/vurus-tel.webp" as="image" type="image/webp" media="(max-width:899px)" fetchpriority="high">
+<link rel="stylesheet" href="ev.css?v=1225b">
+<script>(function(h,l){h.classList.replace('nojs','js');
+/* açılış vuruşu yalnız siteye dışarıdan gelene oynar; iç sayfadan dönen, sakin kip ve bağlantılı adres doğrudan halkayı görür */
+var n=((performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{}).type,ic=n==='back_forward',c=navigator.connection||{};
+try{ic=ic||(n!=='reload'&&document.referrer.indexOf(l.href.split(/[?#]/)[0].replace(/[^/]*$/,''))===0)||!!sessionStorage.getItem('co-konum')}catch(e){}
+if(!ic&&!c.saveData&&(!l.hash||l.hash==='#acilis')&&!/[?&](sabit|buz)=1/.test(l.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('kesitli');
+setTimeout(function(){h.classList.add('acildi')},8000)})(document.documentElement,location)</script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="buz.js?v=1225b" defer></script>
+<script src="ev.js?v=1225b" defer></script>
+<script src="acilisin.js?v=1225b" defer></script>
+<script src="gecis.js?v=1225b"></script>
+
+<meta property="og:image:alt" content="Cold Open">
+<meta property="og:site_name" content="Cold Open">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://coldopen.tr/">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="preload" href="font/geist.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-/* Cold Open Studio · karşılama sayfası · sürüm 1 · tek hareket: halka tıkı (1,6 sn'de bir 24 derece, tam tur 24 sn). JS yok. */
-@font-face{font-family:"Geist";src:url("font/geist.woff2") format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Geist Mono";src:url("font/geist-mono.woff2") format("woff2");font-weight:100 900;font-display:swap}
-:root{
-  --kahve:#1B1714; --kagit:#E8E6DF; --buz:#BFE8EE; --gri:#B2AFA9;
-  --kenar:clamp(20px,4vw,72px);
-  --m:clamp(13px,.76rem + .1vw,15px);
-  --mono:"Geist Mono",ui-monospace,monospace;
-  --ease:cubic-bezier(.22,.8,.2,1);
-  --cap:min(44vw,34svh,360px);
-}
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;background:var(--kahve)}
-body{margin:0;background:var(--kahve);color:var(--kagit);font:400 17px/1.5 "Geist",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-h1,p{margin:0}
-a{color:inherit}
-svg{display:block}
-:focus-visible{outline:2px solid var(--buz);outline-offset:4px}
-
-.sayfa{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top)) var(--kenar) calc(28px + env(safe-area-inset-bottom))}
-.ust{display:flex;justify-content:space-between;align-items:center;min-height:44px}
-.ust-yazi{height:20px;width:auto;fill:var(--kagit)}
-.kunye{font-family:var(--mono);font-size:var(--m);line-height:1.5;letter-spacing:.01em;color:var(--gri)}
-
-.orta{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,6svh,72px) 0}
-.halka{width:var(--cap);aspect-ratio:1}
-.halka svg{width:100%;height:100%;fill:var(--buz)}
-.soz{margin-top:clamp(28px,5svh,56px);font-size:clamp(40px,12.6vw,58px);font-weight:500;line-height:.98;letter-spacing:-.045em}
-.soz span{display:block}
-.alt{margin-top:clamp(16px,2.4svh,24px);font-size:clamp(17px,1rem + .25vw,21px);color:var(--gri)}
-
-.kapi{display:flex;flex-direction:column;gap:14px}
-.kapi-soz{font-size:clamp(17px,1rem + .25vw,21px)}
-.dugme{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:1px solid var(--kagit);border-radius:999px;font-weight:500;text-decoration:none;transition:background-color .25s var(--ease),color .25s var(--ease)}
-.dugme:hover,.dugme:active{background:var(--kagit);color:var(--kahve)}
-.insta{display:inline-flex;align-items:center;min-height:44px;align-self:flex-start;text-decoration:none}
-.insta b{font-weight:400;color:var(--kagit);margin-left:.6em;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
-
-@media (min-width:900px),(min-width:640px) and (max-height:520px){
-  :root{--cap:min(25vw,44svh)}
-  .orta{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end;padding:0 0 clamp(32px,6svh,72px)}
-  .orta-metin{grid-column:1/8;grid-row:1}
-  .halka{grid-column:8/13;grid-row:1;justify-self:end;align-self:center;margin:0}
-  .soz{margin-top:0;font-size:clamp(72px,.6rem + 5.9vw,128px);line-height:.94}
-  .kapi{flex-direction:row;align-items:center;gap:28px}
-  .insta{margin-left:auto}
-}
-
-@media (min-width:640px) and (max-height:520px){
-  :root{--cap:min(24vw,44svh,200px)}
-  .soz{font-size:clamp(40px,6.4vw,60px)}
-  .orta{padding-bottom:20px}
-}
-
-/* giriş ve tık: yalnız hareket isteyen ve destekleyen ekranda */
-@media (prefers-reduced-motion:no-preference){
-  .halka{animation:gir .6s var(--ease) .15s both}
-  .halka svg{transform-origin:50% 50%;animation:tik 24s linear .2s infinite}
-  .soz span{animation:yuksel .9s var(--ease) both}
-  .soz span:nth-child(1){animation-delay:.45s}
-  .soz span:nth-child(2){animation-delay:.6s}
-  .alt,.kapi,.ust .kunye{animation:belir .8s var(--ease) 1.1s both}
-  @keyframes gir{from{opacity:0;transform:rotate(-24deg)}to{opacity:1;transform:none}}
-  @keyframes yuksel{from{opacity:0;transform:translateY(.35em)}to{opacity:1;transform:none}}
-  @keyframes belir{from{opacity:0}to{opacity:1}}
-  @keyframes tik{0.000%{transform:rotate(0deg)}5.778%{transform:rotate(0deg);animation-timing-function:cubic-bezier(.22,.8,.2,1)}6.667%{transform:rotate(24deg)}12.444%{transform:rotate(24deg);animation-timing-function:cubic-bezier(.22,.8,.2,1)}13.333%{transform:rotate(48deg)}19.111%{transform:rotate(48deg);animation-timing-function:cubic-bezier(.22,.8,.2,1)}20.000%{transform:rotate(72deg)}25.778%{transform:rotate(72deg);animation-timing-function:cubic-bezier(.22,.8,.2,1)}26.667%{transform:rotate(96deg)}32.444%{transform:rotate(96deg);animation-timing-function:cubic-bezier(.22,.8,.2,1)}33.333%{transform:rotate(120deg)}39.111%{transform:rotate(120deg);animation-timing-function:cubic-bezier(.22,.8,.2,1)}40.000%{transform:rotate(144deg)}45.778%{transform:rotate(144deg);animation-timing-function:cubic-bezier(.22,.8,.2,1)}46.667%{transform:rotate(168deg)}52.444%{transform:rotate(168deg);animation-timing-function:cubic-bezier(.22,.8,.2,1)}53.333%{transform:rotate(192deg)}59.111%{transform:rotate(192deg);animation-timing-function:cubic-bezier(.22,.8,.2,1)}60.000%{transform:rotate(216deg)}65.778%{transform:rotate(216deg);animation-timing-function:cubic-bezier(.22,.8,.2,1)}66.667%{transform:rotate(240deg)}72.444%{transform:rotate(240deg);animation-timing-function:cubic-bezier(.22,.8,.2,1)}73.333%{transform:rotate(264deg)}79.111%{transform:rotate(264deg);animation-timing-function:cubic-bezier(.22,.8,.2,1)}80.000%{transform:rotate(288deg)}85.778%{transform:rotate(288deg);animation-timing-function:cubic-bezier(.22,.8,.2,1)}86.667%{transform:rotate(312deg)}92.444%{transform:rotate(312deg);animation-timing-function:cubic-bezier(.22,.8,.2,1)}93.333%{transform:rotate(336deg)}99.111%{transform:rotate(336deg);animation-timing-function:cubic-bezier(.22,.8,.2,1)}100%{transform:rotate(360deg)}}
-}
-</style>
+<meta property="og:image:alt" content="Cold Open · Konuşulacak bir şey yapalım">
+<meta property="og:url" content="https://coldopen.tr/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://coldopen.tr/#kurulus","name":"Cold Open","url":"https://coldopen.tr/","logo":"https://coldopen.tr/logo/co-yazi-kahve-v4.svg","image":"https://coldopen.tr/og.png","description":"Film, marka kimliği, web sitesi, sosyal medya, reklam.","telephone":"+905403120661","address":{"@type":"PostalAddress","addressCountry":"TR"},"areaServed":"TR","sameAs":["https://www.instagram.com/coldopentr/"],"knowsAbout":["Pazarlama","Reklam","Sinema","Tüketici davranışı","Yapay zeka","Tanıtım filmi","Web sitesi","Marka kimliği","Reklam yönetimi"],"knowsLanguage":"tr"},{"@type":"WebSite","@id":"https://coldopen.tr/#site","url":"https://coldopen.tr/","name":"Cold Open","inLanguage":"tr-TR","publisher":{"@id":"https://coldopen.tr/#kurulus"}}]}</script>
 </head>
 <body>
-<div class="sayfa">
-  <header class="ust">
-    <img class="ust-yazi" src="logo/co-yazi-kagit-v4.svg" width="955" height="178" alt="Cold Open">
-    <p class="kunye">Ankara</p>
-  </header>
+<a class="atla" href="#icerik">İçeriğe geç</a>
 
-  <main class="orta">
-    <div class="halka" aria-hidden="true">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200"><path d="M42.262 -90.631A100 100 0 1 0 90.631 -42.262L56.191 -26.202A62 62 0 1 1 26.202 -56.191Z"/></svg>
-    </div>
-    <div class="orta-metin">
-      <h1 class="soz"><span>Halka açık.</span> <span>Site kurguda.</span></h1>
-      <p class="alt">Film, web, kimlik ve içerik stüdyosu.</p>
-    </div>
-  </main>
+<header class="ust ust-ana" aria-label="Üst şerit">
+  <button class="durdur" type="button" aria-label="Videoları durdur" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="dr-dur" d="M8.5 6v12M15.5 6v12"/><path class="dr-oyna" d="M8.5 5.5 18.5 12l-10 6.5z"/></svg></button>
+  <a class="ust-isaret" href="#acilis" aria-label="Cold Open, başa dön">
+    <svg class="ust-yazi" viewBox="-4 -144 981 186" aria-hidden="true"><use href="#yazi-harf"/><use href="#yazi-c"/></svg>
+  </a>
+  <nav class="ust-menu" aria-label="Ana menü">
+    <a href="isler/">İşler</a>
+    <a class="paket-menu" href="on-kullanim.html">Paketler</a>
+    <a class="iletisim-menu" href="#yazin">İletişim</a>
+  </nav>
+</header>
 
-  <footer class="kapi">
-    <p class="kapi-soz">İşiniz siteyi beklemesin.</p>
-    <a class="dugme" href="https://wa.me/905403120661?text=Merhaba%2C%20coldopen.tr%20adresinden%20yaz%C4%B1yorum.%20%C4%B0%C5%9Fimizi%20anlatmak%20istiyorum.">WhatsApp'tan yazın</a>
-    <a class="insta kunye" href="https://www.instagram.com/coldopentr/">Instagram<b>@coldopentr</b></a>
-  </footer>
-</div>
+<!-- Logo parcalari: onayli v4 yazi logosu -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="yazi-c"><g transform="translate(76 -70) scale(0.7)"><path d="M81.915 -57.358A100 100 0 1 0 90.631 42.262L56.191 26.202A62 62 0 1 1 50.787 -35.562Z"/></g></g>
+    <g id="yazi-harf"><path fill-rule="evenodd" d="M258 -50A50 50 0 1 0 158 -50A50 50 0 1 0 258 -50ZM235 -50A27 27 0 1 0 181 -50A27 27 0 1 0 235 -50Z"/><rect x="276" y="-140" width="23" height="140"/><path fill-rule="evenodd" d="M417 -50A50 50 0 1 0 317 -50A50 50 0 1 0 417 -50ZM394 -50A27 27 0 1 0 340 -50A27 27 0 1 0 394 -50Z"/><rect x="394" y="-140" width="23" height="140"/><path fill-rule="evenodd" d="M621 -70A70 70 0 1 0 481 -70A70 70 0 1 0 621 -70ZM594.4 -70A43.4 43.4 0 1 0 507.6 -70A43.4 43.4 0 1 0 594.4 -70Z"/><path fill-rule="evenodd" d="M739 -50A50 50 0 1 0 639 -50A50 50 0 1 0 739 -50ZM716 -50A27 27 0 1 0 662 -50A27 27 0 1 0 716 -50Z"/><rect x="639" y="-100" width="23" height="138"/><path d="M850.277 -41.53A50 50 0 1 0 844.88 -26.03L813.427 -26.03A27 27 0 1 1 826.637 -41.53Z"/><path d="M762.5 -58.97L850.189 -58.97A50 50 0 0 1 850.189 -41.03L762.5 -41.03Z"/><path d="M869 0L869 -54A46 46 0 0 1 961 -54L961 0L938 0L938 -54A23 23 0 0 0 892 -54L892 0Z"/><rect x="869" y="-100" width="23" height="55"/></g>
+  </defs>
+</svg>
+
+<main id="icerik" tabindex="-1">
+
+<!-- Açılış: cümle kendini kanıtlar. Gerçek çekimlerden kısa vuruş tam ekran oynar, son planın yuvarlağı açık logo halkasına daralır,
+     dört kelime iner. Yanan kelime halkanın içindeki filmdir (medya/soz, arac/soz_film_23ara.py). Eski buzlu halka ?buz=1 ile durur (buz.js). -->
+<section id="acilis" class="acilis" aria-labelledby="soru" data-ust="transparent">
+  <div class="ac-sahne">
+    <div class="film" aria-hidden="true">
+      <div class="film-kol on" data-kunye="[[0, &quot;Ruins Luxury Resort&quot;], [1.25, &quot;Ruins Luxury Resort&quot;], [2.5, &quot;Es Cubells&quot;], [3.75, &quot;Sunset Social Club&quot;]]">
+        <video muted loop playsinline preload="none" poster="medya/soz/film-masa.webp" data-poster-tel="medya/soz/film-tel.webp" data-masa="medya/soz/film-masa.mp4" data-tel="medya/soz/film-tel.mp4"></video>
+        <p class="kunye film-ad">Ruins Luxury Resort</p>
+      </div>
+      <div class="film-kol" data-kunye="[[0, &quot;Dough &amp; Beef&quot;], [2.5, &quot;Krizalit&quot;], [3.75, &quot;Sunset Social Club&quot;]]">
+        <video muted loop playsinline preload="none" data-poster="medya/soz/marka-masa.webp" data-poster-tel="medya/soz/marka-tel.webp" data-masa="medya/soz/marka-masa.mp4" data-tel="medya/soz/marka-tel.mp4"></video>
+        <p class="kunye film-ad">Dough &amp; Beef</p>
+      </div>
+      <div class="film-kol" data-kunye="[[0, &quot;Dough &amp; Beef&quot;]]">
+        <video muted loop playsinline preload="none" data-poster="medya/soz/site-masa.webp" data-poster-tel="medya/soz/site-tel.webp" data-masa="medya/soz/site-masa.mp4" data-tel="medya/soz/site-tel.mp4"></video>
+        <p class="kunye film-ad">Dough &amp; Beef</p>
+      </div>
+      <div class="film-kol" data-kunye="[[0, &quot;Dough &amp; Beef&quot;], [1.25, &quot;Danış Bodrum&quot;], [2.5, &quot;Sunset Social Club&quot;], [3.75, &quot;MCRM&quot;]]">
+        <video muted loop playsinline preload="none" data-poster="medya/soz/reklam-masa.webp" data-poster-tel="medya/soz/reklam-tel.webp" data-masa="medya/soz/reklam-masa.mp4" data-tel="medya/soz/reklam-tel.mp4"></video>
+        <p class="kunye film-ad">Dough &amp; Beef</p>
+      </div>
+      <div class="ac-kesit"><video muted playsinline preload="none" tabindex="-1"></video></div>
+    </div>
+    <script>(function(h){if(!h.classList.contains('kesitli'))return;var v=document.querySelector('.ac-kesit video');v.muted=true;v.src='medya/acilis/vurus-'+(matchMedia('(min-width:900px)').matches?'masa':'tel')+'.mp4';var p=v.play();if(p&&p.catch)p.catch(function(){})})(document.documentElement)</script>
+    <canvas class="buz" aria-hidden="true"></canvas>
+    <svg class="mercek" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="50" pathLength="360"/></svg>
+    <svg class="ac-halka" aria-hidden="true"><path d="M42.262 -90.631A100 100 0 1 0 90.631 -42.262L56.191 -26.202A62 62 0 1 1 26.202 -56.191Z"/></svg>
+    <svg class="ac-halka-sabit" viewBox="-100 -100 200 200" aria-hidden="true"><path d="M42.262 -90.631A100 100 0 1 0 90.631 -42.262L56.191 -26.202A62 62 0 1 1 26.202 -56.191Z"/></svg>
+    <div class="ac-metin">
+      <h1 id="soru" class="ac-soru" data-yuksel>Konuşulacak<br> bir şey<br class="ac-kir"> yapalım.</h1>
+      <nav class="ac-soz ac-dizi" aria-label="Ne yapıyoruz"><a class="ac-is on" href="isler/gece-ve-sahne/"><span class="cizili">Film<svg class="el el-alt" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M5 15C38 7 73 20 112 12S186 5 224 13 270 16 295 9"/></svg></span></a><a class="ac-is" href="isler/marka-kimligi/"><span class="cizili">Marka<svg class="el el-alt" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M5 15C38 7 73 20 112 12S186 5 224 13 270 16 295 9"/></svg></span></a><a class="ac-is" href="isler/dough-beef-web/"><span class="cizili">Site<svg class="el el-alt" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M5 15C38 7 73 20 112 12S186 5 224 13 270 16 295 9"/></svg></span></a><a class="ac-is" href="isler/kurumsal-ve-egitim/#mcrm"><span class="cizili">Reklam<svg class="el el-alt" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M5 15C38 7 73 20 112 12S186 5 224 13 270 16 295 9"/></svg></span></a><a class="ac-hepsi" href="isler/">Bütün işler →</a></nav>
+      <p class="ac-eylem"><a class="eylem" href="#isler">İşlere bakın ↓</a></p>
+    </div>
+    <p class="kunye ac-ad" aria-hidden="true">Ruins Luxury Resort</p>
+    <div class="ac-alt">
+      <a class="eylem ac-tel" href="#isler">İşlere bakın ↓</a>
+      <p class="kunye ac-kaydir">Kaydırın</p>
+    </div>
+  </div>
+</section>
+
+<!-- Yaptığımız işler: beş tam ekran kesme, sonuncusu geri çekilip film şeridinin ilk karesi olur. Gerisi İşler sayfasında -->
+<section id="isler" class="serit" aria-labelledby="isler-baslik" data-ust="#26211D">
+  <div class="sr-yol">
+    <div class="sr-sahne">
+      <canvas class="sr-tuval" aria-hidden="true"></canvas>
+      <div class="sr-kesme">
+        <a class="kesme k-bot" href="isler/sofra-ve-mekan/"><span class="kesme-film"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-masa="medya/kesme/bot-masa.mp4" data-tel="medya/kesme/bot-tel.mp4" data-poster="medya/kesme/bot-masa.webp" data-poster-tel="medya/kesme/bot-tel.webp"></video><picture><source media="(min-width:900px)" srcset="medya/kesme/bot-masa-sb.webp"><img class="kesme-sb" src="medya/kesme/bot-tel-sb.webp" alt="" loading="lazy" decoding="async"></picture><span class="kesme-perde"></span></span><span class="kesme-kim"><img class="mlogo" src="medya/marka/ruins.webp" alt="Ruins" width="400" height="180" loading="lazy" decoding="async" style="--b:0.977;--sol:35.0;--sag:35.3"><span class="kesme-ad">Otel filmi</span></span></a>
+        <a class="kesme k-damga" href="isler/dough-beef-kimlik/"><span class="kesme-film"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-masa="medya/kesme/damga-masa.mp4" data-tel="medya/kesme/damga-tel.mp4" data-poster="medya/kesme/damga-masa.webp" data-poster-tel="medya/kesme/damga-tel.webp"></video><picture><source media="(min-width:900px)" srcset="medya/kesme/damga-masa-sb.webp"><img class="kesme-sb" src="medya/kesme/damga-tel-sb.webp" alt="" loading="lazy" decoding="async"></picture><span class="kesme-perde"></span></span><span class="kesme-kim"><img class="mlogo" src="medya/marka/dough-and-beef.webp" alt="Dough &amp; Beef" width="400" height="180" loading="lazy" decoding="async" style="--b:0.958;--sol:13.4;--sag:13.4"><span class="kesme-ad">Burger restoranı kimliği</span></span></a>
+        <a class="kesme k-kriz" href="isler/atolye-filmleri/"><span class="kesme-film"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-masa="medya/kesme/kriz-masa.mp4" data-tel="medya/kesme/kriz-tel.mp4" data-poster="medya/kesme/kriz-masa.webp" data-poster-tel="medya/kesme/kriz-tel.webp"></video><picture><source media="(min-width:900px)" srcset="medya/kesme/kriz-masa-sb.webp"><img class="kesme-sb" src="medya/kesme/kriz-tel-sb.webp" alt="" loading="lazy" decoding="async"></picture><span class="kesme-perde"></span></span><span class="kesme-kim"><img class="mlogo" src="medya/marka/sunset-social-club.webp" alt="Sunset Social Club" width="400" height="180" loading="lazy" decoding="async" style="--b:1.000;--sol:42.3;--sag:42.3"><span class="kesme-ad">Hareketli afiş</span></span></a>
+        <a class="kesme k-kopek" href="isler/sofra-ve-mekan/"><span class="kesme-film"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-masa="medya/kesme/kopek-masa.mp4" data-tel="medya/kesme/kopek-tel.mp4" data-poster="medya/kesme/kopek-masa.webp" data-poster-tel="medya/kesme/kopek-tel.webp"></video><picture><source media="(min-width:900px)" srcset="medya/kesme/kopek-masa-sb.webp"><img class="kesme-sb" src="medya/kesme/kopek-tel-sb.webp" alt="" loading="lazy" decoding="async"></picture><span class="kesme-perde"></span></span><span class="kesme-kim"><img class="mlogo" src="medya/marka/danis.webp" alt="Danış" width="400" height="180" loading="lazy" decoding="async" style="--b:0.980;--sol:26.2;--sag:26.5"><span class="kesme-ad">Gastronomi filmi</span></span></a>
+        <a class="kesme k-uzay" href="isler/konut-filmleri/"><span class="kesme-film"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-masa="medya/kesme/uzay-masa.mp4" data-tel="medya/kesme/uzay-tel.mp4" data-poster="medya/kesme/uzay-masa.webp" data-poster-tel="medya/kesme/uzay-tel.webp"></video><picture><source media="(min-width:900px)" srcset="medya/kesme/uzay-masa-sb.webp"><img class="kesme-sb" src="medya/kesme/uzay-tel-sb.webp" alt="" loading="lazy" decoding="async"></picture><span class="kesme-perde"></span></span><span class="kesme-kim"><img class="mlogo" src="medya/marka/sunset-vision-group.webp" alt="Sunset Vision Group" width="400" height="180" loading="lazy" decoding="async" style="--b:0.988;--sol:23.1;--sag:23.1"><span class="kesme-ad">Konut lansman filmi</span></span></a>
+      </div>
+      <div class="sr-ust">
+        <h2 id="isler-baslik" class="d1">Yaptığımız işler.</h2>
+        <a class="eylem" href="isler/">Bütün işler →</a>
+      </div>
+      <ul class="sr-liste">
+      <li><a class="sr-is" href="isler/konut-filmleri/" data-film="medya/sektor/d-uzaydan.mp4"><img src="medya/sektor/d-uzaydan.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="kunye sr-no">01</span><span class="sr-ad">Konut lansman filmi</span><img class="mlogo sr-logo" src="medya/marka/sunset-vision-group.webp" alt="Sunset Vision Group" width="400" height="180" loading="lazy" decoding="async" style="--b:0.988;--sol:23.1;--sag:23.1"></a></li>
+      <li><a class="sr-is" href="isler/dough-beef-web/" data-film="medya/sektor/d-web-db.mp4"><img src="medya/sektor/d-web-db.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="kunye sr-no">02</span><span class="sr-ad">Burger restoranı sitesi</span><img class="mlogo sr-logo" src="medya/marka/dough-and-beef.webp" alt="Dough &amp; Beef" width="400" height="180" loading="lazy" decoding="async" style="--b:0.958;--sol:13.4;--sag:13.4"></a></li>
+      <li><a class="sr-is" href="isler/gece-ve-sahne/" data-film="medya/sektor/d-ruins-gece.mp4"><img src="medya/sektor/d-ruins-gece.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="kunye sr-no">03</span><span class="sr-ad">Sahne gecesi filmi</span><img class="mlogo sr-logo" src="medya/marka/ruins.webp" alt="Ruins" width="400" height="180" loading="lazy" decoding="async" style="--b:0.977;--sol:35.0;--sag:35.3"></a></li>
+      <li><a class="sr-is" href="isler/atolye-filmleri/" data-film="medya/sektor/d-kagit-kesim.mp4"><img src="medya/sektor/d-kagit-kesim.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="kunye sr-no">04</span><span class="sr-ad">Atölye filmleri</span><img class="mlogo sr-logo" src="medya/marka/sunset-social-club.webp" alt="Sunset Social Club" width="400" height="180" loading="lazy" decoding="async" style="--b:1.000;--sol:42.3;--sag:42.3"></a></li>
+      <li><a class="sr-is" href="isler/sofra-ve-mekan/" data-film="medya/sektor/d-danis.mp4"><img src="medya/sektor/d-danis.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="kunye sr-no">05</span><span class="sr-ad">Gastronomi filmi</span><img class="mlogo sr-logo" src="medya/marka/danis.webp" alt="Danış" width="400" height="180" loading="lazy" decoding="async" style="--b:0.980;--sol:26.2;--sag:26.5"></a></li>
+      <li><a class="sr-is" href="isler/musiki-gecesi/" data-film="medya/sektor/d-musiki.mp4"><img src="medya/sektor/d-musiki.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="kunye sr-no">06</span><span class="sr-ad">Musiki gecesi</span><img class="mlogo sr-logo" src="medya/marka/sunset-social-club.webp" alt="Sunset Social Club" width="400" height="180" loading="lazy" decoding="async" style="--b:1.000;--sol:42.3;--sag:42.3"></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Sizin açılışınız: ziyaretçi kendi adını buzun içinde görür, eritir, filmini indirir. Her şey tarayıcıda kalır -->
+<section id="sen" class="sen" aria-labelledby="sen-baslik" data-ust="#1B1714">
+  <div class="sen-ic">
+    <div class="sen-sol">
+      <h2 id="sen-baslik" class="d1" data-yuksel>Sizin açılışınız.</h2>
+      <p class="sen-satir">Markanızın adını yazın. Buzu eritin, altı saniyelik açılışınız sizin olsun.</p>
+      <form class="sen-form" autocomplete="off">
+        <label class="kunye" for="sen-ad">Marka adınız</label>
+        <input id="sen-ad" class="sen-ad" type="text" maxlength="32" placeholder="Markanız" enterkeyhint="done" spellcheck="false" autocapitalize="words">
+        <p class="sen-dugmeler sen-once">
+          <button type="submit" class="dugme sen-erit">Buzu eritin</button>
+          <button type="button" class="eylem sen-ufle" hidden>Üfleyerek eritin</button>
+          <button type="button" class="eylem sen-foto">Kendi fotoğrafınızı koyun</button>
+        </p>
+        <input class="sen-dosya" type="file" accept="image/*" hidden>
+        <p class="kunye sen-durum" aria-live="polite">Buzu imleçle ya da parmağınızla eritin.</p>
+      </form>
+      <div class="sen-son" hidden>
+        <p class="sen-dugmeler">
+          <button type="button" class="dugme sen-film">Filmi indirin</button>
+          <button type="button" class="eylem sen-kart">Görseli indirin</button>
+          <button type="button" class="eylem sen-bag">Bağlantıyı alın</button>
+          <button type="button" class="eylem sen-bastan">Yeniden dondurun</button>
+        </p>
+        <p class="sen-gercek"><a class="eylem sen-wa" href="https://wa.me/905403120661" rel="noopener">Gerçeğini birlikte çekelim →</a></p>
+      </div>
+      <p class="kunye sen-gizli">Ad ve fotoğraf cihazınızdan çıkmaz. Üflerken ses kaydedilmez, yalnız şiddeti okunur.</p>
+    </div>
+    <div class="sen-kadraj"><canvas class="sen-yazi" aria-hidden="true"></canvas><canvas class="sen-buz" aria-hidden="true"></canvas></div>
+  </div>
+</section>
+
+<!-- Müessesenin ikramı: üç ücretsiz alet, bir adisyonda -->
+<section id="ikram" class="ikram" aria-labelledby="ikram-baslik" data-ust="#1B1714">
+  <div class="ik-ic">
+    <div class="ik-sol">
+      <h2 id="ikram-baslik" class="d1" data-yuksel>Müessesenin ikramı.</h2>
+      <p class="sen-satir">Küçük bir alet. Bedava, üyelik istemez.</p>
+    </div>
+    <div class="ik-fis">
+      <ul>
+        <li><a href="ilk-bes-saniye/"><b>İlk beş saniye</b><i>ikram</i><span>Videonuzu bırakın, ilk beş saniyesini önünüze serelim.</span></a></li>
+      </ul>
+      <p class="ik-toplam"><span>Toplam</span><span>afiyet olsun</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- Paketler: tek satır, gerisi kendi sayfasında -->
+<section class="pk-satir" aria-label="Paketler" data-ust="#1B1714">
+  <a href="on-kullanim.html"><span>Gerisi hesaba yazılır.</span><span class="pk-git">Paketler →</span></a>
+</section>
+
+<!-- İletişim ve alt bilgi: tek buz yüzey -->
+<section id="yazin" class="plaka kapi" aria-labelledby="yazin-baslik" data-ust="#BFE8EE" data-acik="1" style="--zem:#BFE8EE;--onceki:#1B1714">
+  <div class="zemin" aria-hidden="true"></div><svg class="zemin-halka" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M49.5 0A49.5 49.5 0 1 1 37.919 -31.818" transform="rotate(-25)"/></svg>
+  <div class="kapi-ic">
+    <div class="kapi-sol">
+      <h2 id="yazin-baslik" class="d1" data-yuksel>Nasıl başlıyoruz?</h2>
+      <ol class="yaz-adim" aria-label="Yazdıktan sonra">
+        <li><span class="kunye">1</span><p><b>Yazarsınız.</b> Bir cümle yeter.</p></li>
+        <li><span class="kunye">2</span><p><b>Ne yapacağımızı ve ne tutacağını yazıp göndeririz.</b></p></li>
+        <li><span class="kunye">3</span><p><b>Onaylarsanız başlarız.</b></p></li>
+      </ol>
+    </div>
+    <div class="kapi-sag">
+      <p class="kunye kapi-etiket">Şu an hangisi?</p>
+      <ul class="turler-mini" aria-label="Şu an hangisi?">
+        <li><button type="button" class="tur-mini" data-sorun="yeni" aria-pressed="false">yeni açılıyoruz</button></li>
+        <li><button type="button" class="tur-mini" data-sorun="donmuyor" aria-pressed="false">bakan çok, yazan az</button></li>
+        <li><button type="button" class="tur-mini" data-sorun="site" aria-pressed="false">sitemiz eskidi</button></li>
+        <li><button type="button" class="tur-mini" data-sorun="yetismiyor" aria-pressed="false">içeriğe yetişemiyoruz</button></li>
+      </ul>
+      <div class="telefon">
+        <div class="balon"><p class="wa-metin" aria-live="polite">Merhaba, Cold Open sitesinden yazıyorum. İşimizi anlatmak istiyorum.</p></div>
+      </div>
+      <p class="yazin-eylem"><a class="dugme" id="wa-dugme" data-wa href="https://wa.me/905403120661?text=Merhaba%2C%20Cold%20Open%20sitesinden%20yaz%C4%B1yorum.%20%C4%B0%C5%9Fimizi%20anlatmak%20istiyorum." rel="noopener">WhatsApp’tan yazın</a></p>
+      <p class="kunye yaz-yol"><span class="yaz-donus">Yazmak sizi bağlamaz. Mesajınıza en geç ertesi iş günü dönüyoruz.</span><span>Aramayı tercih ederseniz <a href="tel:+905403120661">+90 540 312 06 61</a></span><span>Instagram’dan <a href="https://www.instagram.com/coldopentr/" rel="noopener">@coldopentr</a></span></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="kapanis" aria-label="Alt bilgi" data-ust="#BFE8EE" data-acik="1">
+  <div class="kapanis-ust">
+    <dl class="jenerik-satir">
+      <div><dt>Yapım</dt><dd>Cold Open</dd></div>
+      
+      <div><dt>Başrol</dt><dd>Siz</dd></div>
+    </dl>
+    <svg class="kapanis-halka" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="81" transform="rotate(-25)"/></svg>
+  </div>
+  <div class="kapanis-orta">
+    <p class="kapanis-soz">Konuşulacak bir şey yapalım.</p>
+    <p class="kunye kapanis-iletisim"><a href="https://wa.me/905403120661?text=Merhaba%2C%20Cold%20Open%20sitesinden%20yaz%C4%B1yorum.%20%C4%B0%C5%9Fimizi%20anlatmak%20istiyorum." rel="noopener">WhatsApp</a><a href="https://www.instagram.com/coldopentr/" rel="noopener">@coldopentr</a><a href="tel:+905403120661">+90 540 312 06 61</a></p>
+    <p class="kunye kapanis-bag"><a href="isler/">İşler</a><a href="on-kullanim.html">Paketler</a><a href="kaynaklar/">Kaynaklar</a></p>
+  </div>
+  <img class="kapanis-yazi" src="logo/co-yazi-kahve-v4.svg" alt="Cold Open" width="981" height="186">
+</footer>
+
+<div class="imlec" aria-hidden="true"><svg viewBox="-100 -100 200 200"><circle r="81"/></svg><span>aç</span></div>
 </body>
 </html>
