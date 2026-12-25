@@ -1,11 +1,12 @@
 # Cold Open
 
-> Film, marka kimliği, web sitesi ve reklam yapan bir ekip. Site Türkçe. Fiyat sitede yazılmaz; yazışma WhatsApp'ta.
+> Film, marka kimliği, web sitesi ve reklam yapan bir ekip; Pafta adlı bir yayını var. Site Türkçe. Fiyat sitede yazılmaz; yazışma WhatsApp'ta.
 
 ## Ana sayfalar
 - [Ana sayfa](https://coldopen.tr/): ne yaptığımız, seçili işler ve iletişim
 - [İşler](https://coldopen.tr/isler/): vaka çalışmaları, her birinde künye
 - [Paketler](https://coldopen.tr/on-kullanim.html): beş durum, her birinde ne teslim edildiği
+- [Pafta](https://coldopen.tr/pafta/): pazarlama, markalaşma, sinema ve yapay zeka üzerine kaynaklı notlar
 - [İlk beş saniye](https://coldopen.tr/ilk-bes-saniye/): videonuzun ilk beş saniyesini tarayıcıda gösteren ücretsiz araç; video cihazdan çıkmaz
 - [Kaynaklar](https://coldopen.tr/kaynaklar/): dayandığımız kaynaklar ve bulamadıklarımız
 
@@ -25,6 +26,19 @@
 - [Sofra ve mekan](https://coldopen.tr/isler/sofra-ve-mekan/): Restoranlar için film, sosyal içerik ve web sitesi.
 - [Atölye kulübü kimliği](https://coldopen.tr/isler/ssc-kimlik/): Sunset Social Club, 2026. Tek şablon: kapı kartı, bilet takvimi, Reels kapağı, afiş.
 - [Uzman ve atölye içeriği](https://coldopen.tr/isler/uzman-atolye/): Sunset Social Club. 23 hoca, otuzu aşkın konu için uzman videosu kurgusu, altyazı, kapanış filmi ve reklam sürümü.
+
+## Pafta yazıları
+- [Aynı kare, iki anlam](https://coldopen.tr/pafta/plan-sirasi-anlam-kurar/)
+- [Yapay zeka görseli neden hep aynı?](https://coldopen.tr/pafta/yz-gorseli-neden-ayni/)
+- [Sekiz saniye nereden çıktı?](https://coldopen.tr/pafta/sekiz-saniye-efsanesi/)
+- [“İnsan yapımı” yazıyor. Arkasında ne yazıyor?](https://coldopen.tr/pafta/insan-yapimi-etiketinin-alti/)
+- [Müşteriniz e-posta kullanıyor mu?](https://coldopen.tr/pafta/turkiye-avrupa-dijital/)
+- [Google cevabı verince sitenize kim uğrar?](https://coldopen.tr/pafta/google-cevabi-verince/)
+- [Jenerik nereye gitti?](https://coldopen.tr/pafta/jenerik-nereye-gitti/)
+- [“ChatGPT’de birinciyiz”](https://coldopen.tr/pafta/chatgptde-birinciyiz/)
+- [Yorumlar kızdı, test birinci seçti](https://coldopen.tr/pafta/noel-reklami-testi/)
+- [Cirom büyüdü, dükkanım büyüdü mü?](https://coldopen.tr/pafta/ciro-buyudu-dukkan-buyudu-mu/)
+- [Bu hafta üç şey](https://coldopen.tr/pafta/uc-sey-24-aralik-2026/)
 
 ## İletişim
 - WhatsApp ve telefon: +905403120661
